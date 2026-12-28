@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prenez votre clé</title>
+<meta name="description" content="Prenez une clé au tableau, visitez la chambre, puis envoyez votre demande sur WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="barre">
+  <a class="marque" href="#cles" data-hotel></a>
+  <a class="lien-barre" href="#fiche">Ma réservation</a>
+</header>
+
+<main>
+  <section class="reception" id="cles" aria-label="Choisir une chambre">
+    <div class="mur" id="mur" aria-hidden="true"></div>
+    <div class="reception-corps">
+      <div class="accueil">
+        <h1>Prenez votre clé.</h1>
+        <p>Chacune ouvre une chambre. Un crochet vide, c'est une chambre déjà prise.</p>
+        <div class="dates">
+          <label>Arrivée<input type="date" id="arrivee"></label>
+          <div class="nuits" role="group" aria-label="Nombre de nuits"><button type="button" id="moins" aria-label="Une nuit de moins">−</button><output id="nuits" aria-live="polite"></output><button type="button" id="plus" aria-label="Une nuit de plus">+</button></div>
+        </div>
+        <p class="bilan" id="bilan" aria-live="polite"></p>
+      </div>
+      <div class="tableau" id="tableau">
+        <div class="casiers" id="casiers"></div>
+        <canvas id="toile" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="lampe" id="lampe" aria-hidden="true"></div>
+  </section>
+
+  <section class="porte" id="porte" aria-label="Votre chambre">
+    <div class="scene" id="scene">
+      <div class="chambre" id="chambre"></div>
+      <div class="penombre" id="penombre"></div>
+      <div class="facade" id="facade" aria-hidden="true">
+        <canvas class="battant g" id="batG"></canvas><canvas class="battant d" id="batD"></canvas>
+        <canvas class="voisine" id="vG"></canvas><canvas class="voisine" id="vD"></canvas><canvas class="pierre" id="pierre"></canvas>
+      </div>
+      <div class="etiquette" id="etiquette" inert>
+        <h2 id="eNom"></h2>
+        <p id="eTexte"></p>
+        <p class="tarif"><b id="ePrix"></b> <span id="eDetail"></span></p>
+        <div class="actions"><a class="btn" href="#fiche">Garder cette clé</a><a class="btn-ligne" href="#cles">Changer de clé</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comptoir" id="fiche" aria-label="Votre réservation">
+    <div class="comptoir-corps">
+      <form class="papier" id="papier" autocomplete="off">
+        <h2>Il ne manque que votre nom.</h2>
+        <dl class="resume">
+          <div><dt>Chambre</dt><dd id="fChambre"></dd></div>
+          <div><dt>Séjour</dt><dd id="fSejour"></dd></div>
+          <div><dt>À partir de</dt><dd id="fPrix"></dd></div>
+        </dl>
+        <a class="changer" href="#cles">Changer de chambre ou de dates</a>
+        <label>Votre nom<input id="fNom" name="name" maxlength="40" autocomplete="name" placeholder="Prénom et nom"></label>
+        <label>Voyageurs<select id="fNb"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 ou plus</option></select></label>
+        <a class="btn" id="envoyer" target="_blank" rel="noopener">Envoyer ma demande sur WhatsApp</a>
+        <p class="note" id="note">Site de démonstration : le message arrive chez Yassine Studio, aucune chambre n'est réservée.</p>
+      </form>
+      <canvas class="cle-posee" id="clePosee" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section class="patio" aria-label="La maison">
+    <div class="patio-photo"></div>
+    <div class="patio-texte">
+      <h2>Posez la valise, le patio vous attend.</h2>
+      <dl>
+        <div><dt>Petit déjeuner</dt><dd>Msemen, œufs, jus d'orange pressé, à l'heure où vous vous levez.</dd></div>
+        <div><dt>Arrivée</dt><dd>Une voiture peut venir vous chercher à l'aéroport ou à la gare.</dd></div>
+        <div><dt>Une question</dt><dd>La réception répond sur WhatsApp, avant et pendant le séjour.</dd></div>
+      </dl>
+    </div>
+    <footer>Démo créée par Yassine Studio. Chambres, prix, disponibilités et services d'exemple. Photos : Unsplash.</footer>
+  </section>
+</main>
+
+<div class="vol" id="vol" aria-hidden="true"><canvas id="volGland"></canvas><canvas id="volCle"></canvas></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
